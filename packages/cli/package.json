@@ -1,0 +1,18 @@
+{
+  "name": "@llm-kanban/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "board": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b --noEmit",
+    "dev": "tsx src/index.ts"
+  },
+  "dependencies": {
+    "@llm-kanban/core": "*",
+    "commander": "^13.0.0"
+  }
+}

@@ -41,9 +41,10 @@ Tickets move through five columns:
   - All ticket IDs listed in `depends_on` must have status `done`.
   - Default WIP limit: only 1 ticket may be `in_progress` per phase to keep agent context focused.
 - **`in_progress` -> `review`:** Allowed when implementation is ready for inspection.
-- **`review` -> `testing`:**
-  - If `review_by: human`, requires explicit approval flag (`--approved-by human`).
+- **`review` -> `testing` (or reject back to `in_progress`):**
+  - If `review_by: human`, moving to `testing` requires explicit approval flag (`--approved-by human`).
   - If `review_by: llm`, intended to be run from a clean-context review pass inspecting only `git diff` + the ticket's acceptance criteria.
+  - Rejecting a ticket from `review` back to `in_progress` is allowed without `--force`.
 - **`testing` -> `done` (or bounce back):**
   - Executed deterministically by `board test <id>` running the ticket's `test_command`.
   - Exit code `0` moves ticket to `done`.
